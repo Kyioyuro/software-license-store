@@ -1,426 +1,309 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
-export default function LicenciaShopLanding() {
-const products = [
-  {
-    name: 'Windows 11 Pro',
-    price: '$349 MXN',
-    desc: 'Licencia digital original + soporte por WhatsApp',
-    image: '/products/win11.png'
-  },
+import { useEffect, useState } from 'react';
+import Header from './components/Header';
+import Footer from './components/Footer';
+import { Icono, IconoWhatsApp } from './components/Iconos';
+import {
+  categorias,
+  productos,
+  contacto,
+  linkWhatsApp,
+  mensajeProducto,
+  formatoPrecio,
+} from './data/catalogo';
 
-  {
-    name: 'Office 2021 Pro Plus',
-    price: '$399 MXN',
-    desc: 'Activación rápida y ayuda remota opcional',
-    image: '/products/Office2021.png'
-  },
-
-  {
-    name: 'Office 2024 Pro Plus',
-    price: '$499 MXN',
-    desc: 'Compatible con Windows 10 y 11',
-      image: '/products/Office2024.png'
-
-  }
+const servicios = [
+  { icono: 'camara', titulo: 'Cámaras de seguridad', texto: 'Kits con DVR y cámaras WiFi para casa y negocio. Las dejo funcionando y configuradas en tu celular.' },
+  { icono: 'codigo', titulo: 'Páginas web y sistemas', texto: 'Sitios para que te encuentren y sistemas a la medida para inventario, ventas o clientes.' },
+  { icono: 'wifi', titulo: 'Redes e internet', texto: 'Cableado, configuración de módem, WiFi y repetidores para que haya señal en todos lados.' },
+  { icono: 'monitor', titulo: 'Reparación de computadoras', texto: 'Formateo con respaldo, limpieza, optimización y cambio de piezas. Todas las marcas.' },
+  { icono: 'celular', titulo: 'Reparación de celulares', texto: 'Pantallas, baterías y centros de carga. Te doy precio con solo decirme el modelo.' },
+  { icono: 'llave', titulo: 'Licencias y soporte remoto', texto: 'Office, Windows, antivirus y software profesional, con ayuda para instalar y activar.' },
 ];
 
-  const services = [
-    'Instalación remota',
-    'Activación rápida',
-    'Soporte por WhatsApp',
-    'Optimización de PC',
-    'Formateo y respaldo',
-    'Asistencia para empresas'
+const pasos = [
+  { titulo: 'Me escribes', texto: 'Por WhatsApp me cuentas qué necesitas. Si es una reparación, mándame foto o el modelo.' },
+  { titulo: 'Te cotizo', texto: 'Recibes el precio total por escrito, sin cargos escondidos, antes de pagar nada.' },
+  { titulo: 'Lo resuelvo', texto: 'Instalo, reparo o te entrego tu licencia, y te dejo todo funcionando con garantía.' },
+];
+
+const preguntas = [
+  { p: '¿Cómo compro una licencia?', r: 'Da clic en "Pedir por WhatsApp" en el producto que te interesa. Te confirmo disponibilidad y forma de pago, y te la envío el mismo día.' },
+  { p: '¿Me ayudas a instalarla?', r: 'Sí. Te ayudo de forma remota por AnyDesk o TeamViewer, o en persona si estás en Puebla.' },
+  { p: '¿Cuánto cuesta instalar cámaras?', r: 'Depende de cuántas cámaras sean, la distancia del cableado y el lugar. Mándame mensaje y te cotizo sin compromiso.' },
+  { p: '¿Das factura?', r: 'Sí. Pídela al hacer tu pedido y mándame tus datos fiscales.' },
+];
+
+/* Logo con pistas de circuito que se dibujan al cargar la página */
+function LogoCircuito() {
+  const izq = [
+    { d: 'M0 150 H170 L215 195 H330 L365 230 H415', y: 150, retraso: 0 },
+    { d: 'M40 262 H245 L268 285 H415', y: 262, retraso: 0.15 },
+    { d: 'M20 375 H205 L280 300 H415', y: 375, retraso: 0.3 },
   ];
+  const der = [
+    { d: 'M1000 150 H860 L815 195 H700 L665 230 H600', y: 150, retraso: 0.1 },
+    { d: 'M960 262 H780 L757 285 H600', y: 262, retraso: 0.25 },
+    { d: 'M980 375 H820 L790 345 H600', y: 375, retraso: 0.4 },
+  ];
+  return (
+    <svg viewBox="0 0 1000 480" className="mx-auto w-full max-w-3xl" role="img" aria-label="Logo de Join Minds Kanan">
+      <defs>
+        <linearGradient id="gIzq" x1="0" x2="1">
+          <stop offset="0" stopColor="#22b8ff" />
+          <stop offset="1" stopColor="#3b5bff" />
+        </linearGradient>
+        <linearGradient id="gDer" x1="1" x2="0">
+          <stop offset="0" stopColor="#c04dff" />
+          <stop offset="1" stopColor="#7a3cf0" />
+        </linearGradient>
+      </defs>
+      {izq.map((p, i) => (
+        <g key={i}>
+          <path d={p.d} className="pista" stroke="url(#gIzq)" strokeWidth="2.5" fill="none" style={{ animationDelay: `${p.retraso}s` }} />
+          <circle cx={p.d.split(' ')[0].slice(1)} cy={p.y} r="7" className="nodo" stroke="#22b8ff" strokeWidth="2.5" fill="#000" style={{ animationDelay: `${p.retraso}s` }} />
+        </g>
+      ))}
+      {der.map((p, i) => (
+        <g key={i}>
+          <path d={p.d} className="pista" stroke="url(#gDer)" strokeWidth="2.5" fill="none" style={{ animationDelay: `${p.retraso}s` }} />
+          <circle cx={p.d.split(' ')[0].slice(1)} cy={p.y} r="7" className="nodo" stroke="#c04dff" strokeWidth="2.5" fill="#000" style={{ animationDelay: `${p.retraso}s` }} />
+        </g>
+      ))}
+      <image href="/logo.png" x="300" y="85" width="400" height="296" className="logo-hero" />
+    </svg>
+  );
+}
 
-const [menuOpen, setMenuOpen] = useState(false);
-const phone = '522218288063';
-
-const getWhatsAppLink = (product) => {
-  const message = `Hola, vi ${product.name} en LicenciaShop y me interesa adquirirlo.
-
-Producto: ${product.name}
-Precio: ${product.price}
-
-¿Me puedes dar más información?`;
-
-  return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
-};
+function TarjetaProducto({ producto }) {
+  const categoria = categorias.find((c) => c.id === producto.categoria);
+  const cotizar = producto.precio === null;
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-white">
-      {/* HEADER */} 
-      <header className="relative border-b border-zinc-800 sticky top-0 bg-zinc-950/90 backdrop-blur z-50">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <img
-              src="/favicon.ico"
-              alt="LicenciaShop"
-              className="w-8 h-8 md:w-12 md:h-12 object-contain"
-            />
-            <div>
-              <h1 className="text-xl md:text-2xl font-bold">LicenciaShop</h1>
-
-              <p className="hidden md:block text-sm text-zinc-400">
-                Licencias y soporte técnico
-              </p>
-            </div>
-          </div>
-
-          <div className="hidden md:flex items-center gap-8 text-base">
-            <Link
-              to="/"
-              className="hover:text-green-400 transition"
-            >
-              Inicio
-            </Link>
-
-            <Link
-              to="/preguntas-frecuentes"
-              className="hover:text-green-400 transition"
-            >
-              FAQ
-            </Link>
-
-
-            <Link
-              to="/contacto"
-              className="hover:text-green-400 transition"
-            >
-              Contacto
-            </Link>
-
-            <a
-              href={`https://wa.me/${phone}?text=${encodeURIComponent(
-                'Hola, quiero información sobre licencias y soporte técnico.'
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-green-500 hover:bg-green-400 transition px-3 md:px-5 py-2 rounded-2xl font-semibold">
-              <span className="hidden md:inline">
-                WhatsApp
-              </span>
-
-              <span className="md:hidden">
-                WhatsApp
-              </span>
-            </a>
-
-          </div>
-          <div className="md:hidden flex items-center gap-3">
-
-            <a
-              href={`https://wa.me/${phone}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-green-500 px-3 py-2 rounded-xl font-semibold"
-            >
-              WhatsApp
-            </a>
-
-            <button
-              onClick={() => setMenuOpen(!menuOpen)}
-              className="text-2xl"
-            >
-              ☰
-            </button>
-
-          </div>
+    <div className="marco chaflan">
+      <div className="interior chaflan flex flex-col p-5">
+        <div className="flex h-32 items-center justify-center bg-gradient-to-b from-white/[0.04] to-transparent">
+          {producto.imagen ? (
+            <img src={producto.imagen} alt={producto.nombre} loading="lazy" className="h-full w-full object-contain p-2" />
+          ) : (
+            <span className="chaflan-sm flex h-20 w-20 items-center justify-center bg-gradient-to-br from-azul/25 to-violeta/25 text-white">
+              <Icono nombre={categoria?.icono} className="h-10 w-10" />
+            </span>
+          )}
         </div>
-        {menuOpen && (
-        <div className="md:hidden absolute right-4 top-full mt-2 bg-zinc-900 border border-zinc-800 rounded-xl shadow-lg">
-          <nav className="flex flex-col p-4 gap-3 min-w-[180px]">
+        <p className="mt-4 text-xs font-medium text-traza">{categoria?.nombre}</p>
+        <h3 className="mt-1 font-display text-lg font-semibold leading-snug">{producto.nombre}</h3>
+        <p className="mt-2 text-sm leading-relaxed text-tinta">{producto.desc}</p>
+        <p className="mt-auto pt-5 font-display text-2xl font-bold">
+          {cotizar ? <span className="text-xl text-tinta">Precio a cotizar</span> : formatoPrecio(producto)}
+        </p>
+        <a
+          href={linkWhatsApp(mensajeProducto(producto))}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`chaflan-sm mt-4 flex items-center justify-center gap-2 py-3 text-sm font-semibold transition ${
+            cotizar ? 'bg-indigo/20 text-white hover:bg-indigo/30' : 'degradado text-white hover:brightness-110'
+          }`}
+        >
+          <IconoWhatsApp className="h-4 w-4" />
+          {cotizar ? 'Cotizar por WhatsApp' : 'Pedir por WhatsApp'}
+        </a>
+      </div>
+    </div>
+  );
+}
 
-            <Link
-              to="/"
-              onClick={() => setMenuOpen(false)}
-            >
-              Inicio
-            </Link>
+export default function App() {
+  const [filtro, setFiltro] = useState('todo');
 
-            <Link
-              to="/preguntas-frecuentes"
-              onClick={() => setMenuOpen(false)}
-            >
-              FAQ
-            </Link>
+  useEffect(() => {
+    if (window.location.hash) document.querySelector(window.location.hash)?.scrollIntoView({ behavior: 'instant' });
+  }, []);
 
-            <Link
-              to="/contacto"
-              onClick={() => setMenuOpen(false)}
-            >
-              Contacto
-            </Link>
+  const lista = filtro === 'todo' ? productos : productos.filter((p) => p.categoria === filtro);
 
-          </nav>
-        </div>
-      )}
-      </header>
+  return (
+    <div className="min-h-screen overflow-x-hidden bg-black text-white">
+      <Header />
 
       {/* HERO */}
-      <section className="max-w-7xl mx-auto px-6 py-20 grid lg:grid-cols-2 gap-12 items-center">
-        <div>
-          <span className="bg-zinc-800 px-4 py-2 rounded-full text-sm">
-            Instalación remota disponible
-          </span>
-
-          <h2 className="text-5xl font-black mt-6 leading-tight">
-            Office y Windows listos para usar
-          </h2>
-
-          <p className="text-zinc-400 text-lg mt-6 leading-relaxed">
-            Activaciones rápidas, soporte técnico y ayuda remota para dejar tu PC lista para trabajar, estudiar o tu negocio.
+      <section className="relative">
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[0.07]"
+          style={{ backgroundImage: 'radial-gradient(#8b9cff 1px, transparent 1px)', backgroundSize: '28px 28px' }}
+        />
+        <div className="pointer-events-none absolute left-1/2 top-24 h-72 w-72 -translate-x-1/2 rounded-full bg-indigo/25 blur-[110px]" />
+        <div className="relative mx-auto max-w-6xl px-5 pb-16 pt-10 text-center md:pb-24 md:pt-14">
+          <LogoCircuito />
+          <h1 className="mx-auto mt-6 max-w-3xl font-display text-4xl font-bold leading-[1.05] md:text-6xl">
+            <span className="texto-degradado">Conectamos tu casa y tu negocio con la tecnología que necesitas</span>
+          </h1>
+          <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-tinta">
+            Cámaras de seguridad, redes, páginas web, reparación de equipos y licencias de software. Todo en un solo lugar, en {contacto.ciudad}.
           </p>
-
-          <div className="flex gap-4 mt-8 flex-wrap">
+          <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a
-              href={`https://wa.me/${phone}?text=${encodeURIComponent(
-                'Hola, quiero información sobre sus licencias y soporte técnico.'
-              )}`}
+              href={linkWhatsApp('Hola, me gustaría una cotización.')}
               target="_blank"
-              className="bg-white text-black px-6 py-3 rounded-2xl font-bold hover:scale-105 transition"
+              rel="noopener noreferrer"
+              className="chaflan degradado flex w-full items-center justify-center gap-2 px-7 py-4 font-semibold sm:w-auto"
             >
-              Comprar ahora
+              <IconoWhatsApp />
+              Pedir cotización
             </a>
-
-            <a
-              href="#productos"
-              className="border border-zinc-700 px-6 py-3 rounded-2xl hover:bg-zinc-900 transition"
-            >
-              Ver productos
+            <a href="#tienda" className="chaflan w-full bg-white/[0.07] px-7 py-4 font-semibold text-white transition hover:bg-white/[0.12] sm:w-auto">
+              Ver tienda
             </a>
           </div>
-        </div>
-
-        <div className="bg-zinc-900 border border-zinc-800 rounded-3xl p-8 shadow-2xl">
-          <div className="space-y-4">
-            <div className="bg-zinc-800 rounded-2xl p-5">
-              <h3 className="font-bold text-lg">✔ Office Original</h3>
-              <p className="text-zinc-400 mt-2">Word, Excel, PowerPoint y más.</p>
-            </div>
-
-            <div className="bg-zinc-800 rounded-2xl p-5">
-              <h3 className="font-bold text-lg">✔ Activación rápida</h3>
-              <p className="text-zinc-400 mt-2">Entrega inmediata y soporte.</p>
-            </div>
-
-            <div className="bg-zinc-800 rounded-2xl p-5">
-              <h3 className="font-bold text-lg">✔ Instalación remota</h3>
-              <p className="text-zinc-400 mt-2">Sin salir de casa.</p>
-            </div>
-          </div>
+          <ul className="mx-auto mt-10 flex max-w-2xl flex-wrap justify-center gap-x-7 gap-y-3 text-sm text-tinta">
+            {['Servicio a domicilio en Puebla', 'Factura disponible', 'Garantía por escrito'].map((t) => (
+              <li key={t} className="flex items-center gap-2">
+                <Icono nombre="palomita" className="h-4 w-4 text-traza" />
+                {t}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* PRODUCTS */}
-      <section id="productos" className="max-w-7xl mx-auto px-6 py-20">
-        <div className="text-center mb-14">
-          <h2 className="text-4xl font-black">Productos y paquetes</h2>
-          <p className="text-zinc-400 mt-4">
-            Soluciones rápidas para estudiantes, oficinas y negocios.
-          </p>
-        </div>
+      {/* SERVICIOS: una placa de circuito, cada servicio es un nodo */}
+      <section id="servicios" className="scroll-mt-20 border-t border-linea bg-placa/60">
+        <div className="mx-auto max-w-6xl px-5 py-20">
+          <h2 className="font-display text-3xl font-bold md:text-4xl">Lo que hago</h2>
+          <p className="mt-3 max-w-lg text-tinta">Desde la cámara en tu entrada hasta la página de tu negocio.</p>
 
-        <div className="grid md:grid-cols-3 gap-6">
-          {products.map((product, index) => (
-            <div
-              key={index}
-              className="bg-zinc-900 border border-zinc-800 rounded-3xl p-7 flex flex-col hover:-translate-y-2 hover:border-zinc-600 transition duration-300 shadow-2xl"
-            >
-              <img
-              hover:scale-105 transition duration-300
-              src={product.image}
-              alt={product.name}
-              className="w-full h-48 object-contain mb-6 hover:scale-105 transition duration-300"
-              />
-
-              <h3 className="text-2xl font-bold">{product.name}</h3>
-
-              <p className="text-4xl font-black mt-5">{product.price}</p>
-
-              <p className="text-zinc-400 mt-4 leading-relaxed">
-                {product.desc}
-              </p>
-
-              <a
-                href={getWhatsAppLink(product)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block text-center bg-white text-black rounded-2xl py-3 mt-auto font-bold hover:opacity-90 transition"
-              >
-                Pedir ahora
-              </a>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* SERVICES */}
-      <section className="bg-zinc-900 border-y border-zinc-800">
-        <div className="max-w-7xl mx-auto px-6 py-20 grid lg:grid-cols-2 gap-12 items-center">
-          <div>
-            <h2 className="text-4xl font-black leading-tight">
-              Más que licencias
-            </h2>
-
-            <p className="text-zinc-400 text-lg mt-6 leading-relaxed">
-              También ofrecemos soporte técnico, optimización y asistencia remota para dejar tu equipo funcionando correctamente.
-            </p>
-          </div>
-
-          <div className="grid sm:grid-cols-2 gap-4">
-            {services.map((service, index) => (
-              <div
-                key={index}
-                className="bg-zinc-950 border border-zinc-800 rounded-2xl p-5"
-              >
-                <p className="font-semibold">{service}</p>
-              </div>
+          <div className="mt-12 grid gap-x-16 md:grid-cols-2">
+            {[servicios.slice(0, 3), servicios.slice(3)].map((columna, c) => (
+              <ul key={c} className="relative border-l border-dashed border-indigo/40 md:mt-0">
+                {columna.map((s) => (
+                  <li key={s.titulo} className="relative pb-10 pl-10 last:pb-6">
+                    <span className="absolute -left-[9px] top-1 h-4 w-4 rounded-full border-2 border-traza bg-black" />
+                    <span className="absolute left-2 top-[11px] h-px w-6 bg-indigo/50" />
+                    <div className="flex items-center gap-3">
+                      <span className="text-traza">
+                        <Icono nombre={s.icono} className="h-7 w-7" />
+                      </span>
+                      <h3 className="font-display text-xl font-semibold">{s.titulo}</h3>
+                    </div>
+                    <p className="mt-2 max-w-md leading-relaxed text-tinta">{s.texto}</p>
+                  </li>
+                ))}
+              </ul>
             ))}
           </div>
         </div>
       </section>
 
-     {/* TESTIMONIALS */}
-      <section className="max-w-7xl mx-auto px-6 py-20">
-
-        <div className="text-center mb-14">
-          <h2 className="text-4xl font-black">
-            Clientes satisfechos
-          </h2>
-
-          <p className="text-zinc-400 mt-4">
-            Atención rápida y soporte personalizado.
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-6">
-
-          {[
-            {
-              name: "Carlos M.",
-              city: "Puebla",
-              text: "Muy rápido y sin problemas. Todo quedó funcionando perfecto."
-            },
-
-            {
-              name: "Andrea R.",
-              city: "Cholula",
-              text: "Excelente atención y soporte remoto muy rápido."
-            },
-
-            {
-              name: "Luis G.",
-              city: "Puebla",
-              text: "Me instalaron Office en minutos y quedó activado correctamente."
-            }
-
-          ].map((item, index) => (
-
-            <div
-              key={index}
-              className="bg-zinc-900 border border-zinc-800 rounded-3xl p-7"
-            >
-
-              <p className="text-zinc-300 leading-relaxed">
-                {item.text}
-              </p>
-
-              <div className="mt-6">
-                <p className="font-bold">
-                  {item.name}
-                </p>
-
-                <p className="text-zinc-500 text-sm">
-                  {item.city}
-                </p>
-              </div>
-
-            </div>
-
+      {/* CÓMO TRABAJO */}
+      <section className="mx-auto max-w-6xl px-5 py-20">
+        <h2 className="font-display text-3xl font-bold md:text-4xl">Cómo trabajo</h2>
+        <ol className="mt-10 grid gap-6 md:grid-cols-3">
+          {pasos.map((p, i) => (
+            <li key={p.titulo} className="relative">
+              <span className="font-display text-4xl font-bold text-indigo/70">{i + 1}</span>
+              <h3 className="mt-1 font-display text-xl font-semibold">{p.titulo}</h3>
+              <p className="mt-2 leading-relaxed text-tinta">{p.texto}</p>
+            </li>
           ))}
-
-        </div>
-
+        </ol>
       </section>
 
-      {/* FAQ */}
-      <section className="max-w-5xl mx-auto px-6 py-20">
+      {/* TIENDA */}
+      <section id="tienda" className="scroll-mt-20 border-t border-linea">
+        <div className="mx-auto max-w-6xl px-5 py-20">
+          <div className="md:flex md:items-end md:justify-between">
+            <div>
+              <h2 className="font-display text-3xl font-bold md:text-4xl">Tienda</h2>
+              <p className="mt-3 text-tinta">Elige una categoría y pide por WhatsApp.</p>
+            </div>
+            <p className="mt-2 text-sm text-tinta/80 md:mt-0">
+              Precios en MXN con IVA incluido.{' '}
+              <a href="/terminos-y-condiciones" className="underline hover:text-white">Ver términos</a>
+            </p>
+          </div>
 
-        <div className="text-center mb-14">
-          <h2 className="text-4xl font-black">
-            Preguntas frecuentes
-          </h2>
+          <div className="-mx-5 mt-8 flex gap-2 overflow-x-auto px-5 pb-2 md:flex-wrap">
+            {[{ id: 'todo', nombre: 'Todo', icono: 'todo' }, ...categorias].map((c) => (
+              <button
+                key={c.id}
+                onClick={() => setFiltro(c.id)}
+                aria-pressed={filtro === c.id}
+                className={`chaflan-sm flex shrink-0 items-center gap-2 px-4 py-2.5 text-sm font-semibold transition ${
+                  filtro === c.id ? 'degradado text-white' : 'bg-placa text-tinta hover:text-white'
+                }`}
+              >
+                <Icono nombre={c.icono} className="h-4 w-4" />
+                {c.nombre}
+              </button>
+            ))}
+          </div>
 
-          <p className="text-zinc-400 mt-4">
-            Resolvemos tus dudas antes de comprar.
-          </p>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {lista.map((p) => (
+              <TarjetaProducto key={p.nombre} producto={p} />
+            ))}
+          </div>
         </div>
+      </section>
 
-        <div className="space-y-5">
-
-          <div className="bg-zinc-900 border border-zinc-800 rounded-3xl p-6">
-            <h3 className="text-xl font-bold">
-              ¿Las licencias son originales?
-            </h3>
-
-            <p className="text-zinc-400 mt-3">
-              Sí, son licencias digitales funcionales y con soporte.
+      {/* QUIÉN ESTÁ DETRÁS */}
+      <section className="border-t border-linea bg-placa/60">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 md:grid-cols-[1fr_1.3fr]">
+          <div className="relative mx-auto w-56 md:w-72">
+            <div className="absolute inset-0 rounded-full bg-violeta/20 blur-3xl" />
+            <img src="/logo.png" alt="" loading="lazy" className="relative w-full" />
+          </div>
+          <div>
+            <h2 className="font-display text-3xl font-bold md:text-4xl">Quién está detrás</h2>
+            <p className="mt-5 text-lg leading-relaxed text-tinta">
+              Soy José Julián Soto, estudiante de Ingeniería en Sistemas Computacionales. Fundé Join Minds Kanan
+              para que no tengas que buscar a una persona distinta para cada cosa: el mismo que instala tus
+              cámaras te puede hacer la página de tu negocio o revivir tu laptop.
+            </p>
+            <p className="mt-4 leading-relaxed text-tinta">
+              Trato directo conmigo, precios claros y seguimiento por WhatsApp después del servicio.
             </p>
           </div>
+        </div>
+      </section>
 
-          <div className="bg-zinc-900 border border-zinc-800 rounded-3xl p-6">
-            <h3 className="text-xl font-bold">
-              ¿Hacen instalación remota?
-            </h3>
-
-            <p className="text-zinc-400 mt-3">
-              Sí, podemos ayudarte remotamente mediante AnyDesk o TeamViewer.
-            </p>
-          </div>
-
-          <div className="bg-zinc-900 border border-zinc-800 rounded-3xl p-6">
-            <h3 className="text-xl font-bold">
-              ¿Cuánto tarda la entrega?
-            </h3>
-
-            <p className="text-zinc-400 mt-3">
-              La mayoría de entregas son inmediatas o en pocos minutos.
-            </p>
-          </div>
-
+      {/* PREGUNTAS */}
+      <section className="mx-auto max-w-3xl px-5 py-20">
+        <h2 className="font-display text-3xl font-bold md:text-4xl">Preguntas frecuentes</h2>
+        <div className="mt-8 divide-y divide-linea border-y border-linea">
+          {preguntas.map((q) => (
+            <details key={q.p} className="group py-5">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-semibold">
+                {q.p}
+                <span className="text-2xl text-traza transition group-open:rotate-45">+</span>
+              </summary>
+              <p className="mt-3 leading-relaxed text-tinta">{q.r}</p>
+            </details>
+          ))}
         </div>
       </section>
 
       {/* CTA */}
-      <section className="max-w-5xl mx-auto px-6 pb-20">
-        <div className="bg-white text-black rounded-[2rem] p-10 text-center shadow-2xl">
-          <h2 className="text-4xl font-black leading-tight">
-            ¿Necesitas Office o Windows hoy?
-          </h2>
-
-          <p className="mt-5 text-lg text-zinc-700">
-            Contáctanos por WhatsApp y recibe atención rápida.
-          </p>
-
+      <section className="px-5 pb-24">
+        <div className="chaflan degradado relative mx-auto max-w-5xl overflow-hidden px-8 py-14 text-center">
+          <div
+            className="pointer-events-none absolute inset-0 opacity-20"
+            style={{ backgroundImage: 'radial-gradient(#fff 1px, transparent 1px)', backgroundSize: '22px 22px' }}
+          />
+          <h2 className="relative font-display text-3xl font-bold md:text-4xl">¿Tienes algo que instalar o reparar?</h2>
+          <p className="relative mx-auto mt-4 max-w-md text-white/85">Mándame un mensaje y te respondo con una cotización.</p>
           <a
-            href={`https://wa.me/${phone}?text=${encodeURIComponent(
-              'Hola, quiero información sobre Office, Windows y soporte técnico.'
-            )}`}
+            href={linkWhatsApp('Hola, quiero información sobre sus servicios.')}
             target="_blank"
-            className="inline-block mt-8 bg-black text-white px-8 py-4 rounded-2xl font-bold hover:scale-105 transition"
+            rel="noopener noreferrer"
+            className="chaflan-sm relative mt-8 inline-flex items-center gap-2 bg-black px-8 py-4 font-semibold text-white transition hover:bg-black/80"
           >
-            Ir a WhatsApp
+            <IconoWhatsApp />
+            Escribir por WhatsApp
           </a>
         </div>
       </section>
 
-      {/* FOOTER */}
-      <footer className="border-t border-zinc-800 py-8 text-center text-zinc-500 text-sm">
-        © 2026 LicenciaShop - Puebla, México
-      </footer>
+      <Footer />
     </div>
   );
 }
- 

@@ -1,84 +1,51 @@
-import { Link } from "react-router-dom";
+import Header from '../components/Header';
+import Footer from '../components/Footer';
+
+const preguntas = [
+  {
+    p: '¿Cómo compro una licencia?',
+    r: 'Da clic en "Pedir por WhatsApp" en el producto que te interesa. Te confirmo disponibilidad, forma de pago y te la envío.',
+  },
+  {
+    p: '¿Cuánto tarda la entrega de una licencia?',
+    r: 'Normalmente el mismo día, en cuanto se confirma tu pago.',
+  },
+  {
+    p: '¿Me ayudan a instalar el programa?',
+    r: 'Sí. Te ayudo de forma remota por AnyDesk o TeamViewer, o en persona si estás en Puebla.',
+  },
+  {
+    p: '¿Cuánto cuesta instalar cámaras de seguridad?',
+    r: 'Depende del número de cámaras, la distancia del cableado y el lugar. Mándame mensaje y te hago una cotización sin compromiso.',
+  },
+  {
+    p: '¿Reparan celulares de cualquier marca?',
+    r: 'Sí, trabajo con todas las marcas. Envíame el modelo y la falla para darte precio.',
+  },
+  {
+    p: '¿Dan factura?',
+    r: 'Sí, puedo emitir factura. Pídela al momento de hacer tu pedido.',
+  },
+];
 
 export default function FAQ() {
   return (
-    <div className="min-h-screen bg-zinc-950 text-white">
+    <div className="min-h-screen bg-black text-white">
+      <Header />
 
-      {/* HEADER */}
-      <header className="border-b border-zinc-800 sticky top-0 bg-zinc-950/90 backdrop-blur z-50">
-        <div className="max-w-7xl mx-auto px-6 py-4">
-
-          <Link to="/" className="flex items-center gap-3">
-
-            <img
-              src="/favicon.ico"
-              alt="LicenciaShop"
-              className="w-12 h-12 object-contain"
-            />
-
-            <div>
-              <h1 className="text-2xl font-bold">
-                LicenciaShop
-              </h1>
-
-              <p className="text-sm text-zinc-400">
-                Licencias y soporte técnico
-              </p>
+      <section className="mx-auto max-w-4xl px-5 py-20">
+        <h1 className="mb-12 font-display text-4xl font-bold md:text-5xl">Preguntas frecuentes</h1>
+        <div className="space-y-4">
+          {preguntas.map((q) => (
+            <div key={q.p} className="chaflan bg-placa p-6">
+              <h2 className="font-display text-xl font-semibold">{q.p}</h2>
+              <p className="mt-3 text-tinta">{q.r}</p>
             </div>
-
-          </Link>
-
+          ))}
         </div>
-      </header>
-
-      {/* CONTENIDO */}
-      <section className="max-w-5xl mx-auto px-6 py-20">
-
-        <h2 className="text-5xl font-black mb-12">
-          Preguntas Frecuentes
-        </h2>
-
-        <div className="space-y-5">
-
-          <div className="bg-zinc-900 border border-zinc-800 rounded-3xl p-6">
-            <h3 className="text-xl font-bold">
-              ¿Las licencias son originales?
-            </h3>
-
-            <p className="text-zinc-400 mt-3">
-              Sí, todas las licencias son funcionales y cuentan con soporte.
-            </p>
-          </div>
-
-          <div className="bg-zinc-900 border border-zinc-800 rounded-3xl p-6">
-            <h3 className="text-xl font-bold">
-              ¿Cuánto tarda la entrega?
-            </h3>
-
-            <p className="text-zinc-400 mt-3">
-              Generalmente la entrega es inmediata o en pocos minutos.
-            </p>
-          </div>
-
-          <div className="bg-zinc-900 border border-zinc-800 rounded-3xl p-6">
-            <h3 className="text-xl font-bold">
-              ¿Ofrecen instalación remota?
-            </h3>
-
-            <p className="text-zinc-400 mt-3">
-              Sí, podemos ayudarte mediante AnyDesk o TeamViewer.
-            </p>
-          </div>
-
-        </div>
-
       </section>
 
-      {/* FOOTER */}
-      <footer className="border-t border-zinc-800 py-8 text-center text-zinc-500 text-sm">
-        © 2026 LicenciaShop - Puebla, México
-      </footer>
-
+      <Footer />
     </div>
   );
 }
