@@ -14,6 +14,24 @@ export const contacto = {
   horario: 'Lunes a domingo, 9:00 AM - 10:00 PM',
 };
 
+// Personas del equipo que atienden a los clientes
+export const equipo = [
+  {
+    nombre: 'José Julián Soto Cabañas',
+    saludo: 'Julián',
+    rol: 'Fundador',
+    telefono: '221 828 8063',
+    whatsapp: '522218288063',
+  },
+  {
+    nombre: 'María de Jesús Cabrera Campos',
+    saludo: 'María',
+    rol: 'Técnica',
+    telefono: '222 300 7763',
+    whatsapp: '522223007763',
+  },
+];
+
 export const categorias = [
   { id: 'office', nombre: 'Office', icono: 'documento' },
   { id: 'windows', nombre: 'Windows', icono: 'ventanas' },
@@ -65,8 +83,8 @@ export const productos = [
   { categoria: 'servicios', nombre: 'Soporte remoto', precio: null, desc: 'Instalación y activación de programas sin salir de casa.' },
 ];
 
-export function linkWhatsApp(mensaje) {
-  return `https://wa.me/${telefonoWhatsApp}?text=${encodeURIComponent(mensaje)}`;
+export function linkWhatsApp(mensaje, numero = telefonoWhatsApp) {
+  return `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
 }
 
 export function mensajeProducto(producto) {

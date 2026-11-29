@@ -4,6 +4,7 @@ import Footer from './components/Footer';
 import { Icono, IconoWhatsApp } from './components/Iconos';
 import {
   categorias,
+  equipo,
   productos,
   contacto,
   linkWhatsApp,
@@ -253,15 +254,33 @@ export default function App() {
             <img src="/logo.png" alt="" loading="lazy" className="relative w-full" />
           </div>
           <div>
-            <h2 className="font-display text-3xl font-bold md:text-4xl">Quién está detrás</h2>
+            <h2 className="font-display text-3xl font-bold md:text-4xl">Quiénes estamos detrás</h2>
             <p className="mt-5 text-lg leading-relaxed text-tinta">
               Soy José Julián Soto, estudiante de Ingeniería en Sistemas Computacionales. Fundé Join Minds Kanan
-              para que no tengas que buscar a una persona distinta para cada cosa: el mismo que instala tus
+              para que no tengas que buscar a una persona distinta para cada cosa: el mismo equipo que instala tus
               cámaras te puede hacer la página de tu negocio o revivir tu laptop.
             </p>
             <p className="mt-4 leading-relaxed text-tinta">
-              Trato directo conmigo, precios claros y seguimiento por WhatsApp después del servicio.
+              Trato directo, precios claros y seguimiento por WhatsApp después del servicio. Escríbele a
+              cualquiera de los dos.
             </p>
+            <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+              {equipo.map((persona) => (
+                <li key={persona.nombre} className="chaflan bg-black/60 p-5">
+                  <p className="text-sm font-medium text-traza">{persona.rol}</p>
+                  <p className="mt-1 font-display text-lg font-semibold leading-snug">{persona.nombre}</p>
+                  <a
+                    href={linkWhatsApp('Hola, quiero información sobre sus servicios.', persona.whatsapp)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-traza"
+                  >
+                    <IconoWhatsApp className="h-4 w-4 text-[#25d366]" />
+                    {persona.telefono}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>

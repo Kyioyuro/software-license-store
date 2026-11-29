@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { contacto, linkWhatsApp } from '../data/catalogo';
+import { contacto, equipo, linkWhatsApp } from '../data/catalogo';
 import { IconoWhatsApp } from './Iconos';
 
 export default function Footer() {
@@ -31,9 +31,10 @@ export default function Footer() {
           <div className="text-sm">
             <p className="font-display text-base font-semibold">Contacto</p>
             <ul className="mt-3 space-y-2 text-tinta">
-              {contacto.telefonos.map((t) => (
-                <li key={t}>
-                  <a href={`tel:+52${t.replace(/\s/g, '')}`} className="hover:text-white">{t}</a>
+              {equipo.map((persona) => (
+                <li key={persona.nombre}>
+                  <span className="block text-white/85">{persona.nombre}</span>
+                  <a href={`tel:+52${persona.telefono.replace(/\s/g, '')}`} className="hover:text-white">{persona.telefono}</a>
                 </li>
               ))}
               <li>
