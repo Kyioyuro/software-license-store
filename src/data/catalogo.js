@@ -26,7 +26,7 @@ export const equipo = [
   {
     nombre: 'María de Jesús Cabrera Campos',
     saludo: 'María',
-    rol: 'Técnica',
+    rol: 'Socia',
     telefono: '222 300 7763',
     whatsapp: '522223007763',
   },
